@@ -1,25 +1,25 @@
-## Day 3 – Build the StudyAI Data Layer
+## Day 4 – Add Async Data Operations to StudyAI
 
 ### Objective
 
-Implement an in-memory data management layer using JavaScript ES6+ features and functional programming.
+Implement asynchronous data operations to prepare StudyAI for real API calls and database queries.
 
 ### Implemented Features
 
-- In-memory database using closures
-- CRUD operations for task management
-- Task filtering, sorting and limiting
-- Student and subject data retrieval
-- Immutable data updates using spread operators
-- Initial data protection using Object.freeze()
-- Data transformation for API responses
+- Asynchronous database operations
+- Simulated network delays of 200–500ms
+- Retrieve tasks by ID
+- Create tasks with input validation
+- Parallel dashboard data retrieval using Promise.all()
+- Error handling using try/catch
+- Descriptive error messages
+- Timeout utility using Promise.race() (Bonus Challenge)
 - Automated testing
-- Database statistics using reduce() (Bonus Challenge)
 
 ### Concepts Used
 
-Closures, destructuring, spread operators, optional chaining, array methods, immutability and functional programming.
+Promises, async/await, Promise.all(), Promise.race(), setTimeout(), input validation and asynchronous error handling.
 
-### Run Day 3 Tests
+### Run Day 4 Tests
 
-`node server/data/database.test.js`
+`node server/services/taskService.test.js`
