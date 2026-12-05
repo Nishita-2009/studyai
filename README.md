@@ -1,28 +1,25 @@
-# StudyAI – AI-Powered Student Productivity Platform
-
-## Day 1 – Initialize StudyAI and Build the Data Model
+## Day 3 – Build the StudyAI Data Layer
 
 ### Objective
-To initialize the project structure and implement the core data model using JavaScript fundamentals.
 
-### Features
-- Student data model
-- Task management data model
-- Filter tasks by status
-- Generate student summary
-- Identify overdue tasks (Bonus Challenge)
+Implement an in-memory data management layer using JavaScript ES6+ features and functional programming.
 
-### Technologies Used
-- JavaScript
-- Node.js
-- Git
-- GitHub
+### Implemented Features
 
-### How to Run
+- In-memory database using closures
+- CRUD operations for task management
+- Task filtering, sorting and limiting
+- Student and subject data retrieval
+- Immutable data updates using spread operators
+- Initial data protection using Object.freeze()
+- Data transformation for API responses
+- Automated testing
+- Database statistics using reduce() (Bonus Challenge)
 
-Execute the following command from the project root:
+### Concepts Used
 
-`node server/data/sampleData.js`
+Closures, destructuring, spread operators, optional chaining, array methods, immutability and functional programming.
 
-### Assignment Status
-Day 1 assignment completed, including the bonus challenge.
+### Run Day 3 Tests
+
+`node server/data/database.test.js`
