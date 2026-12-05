@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StudyAI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>StudyAI</h1>
+        <p>AI-Powered Student Productivity Platform</p>
+    </header>
+
+    <main>
+
+        <!-- Task Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <span id="total-tasks">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <span id="completed-tasks">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <span id="pending-tasks">0</span>
+            </div>
+
+        </section>
+
+        <!-- Dynamic Task List -->
+        <section class="panel">
+
+            <h2>My Tasks</h2>
+
+            <form id="task-form">
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Enter a new task"
+                    aria-label="New task"
+                    required
+                >
+
+                <button type="submit">Add Task</button>
+            </form>
+
+            <ul id="task-list"></ul>
+
+            <p id="empty-message">No tasks added yet.</p>
+
+        </section>
+
+        <!-- API Data Fetcher -->
+        <section class="panel">
+
+            <h2>API Data Fetcher</h2>
+
+            <button id="load-users">
+                Load Users
+            </button>
+
+            <select id="user-select"
+                    aria-label="Select user"
+                    disabled>
+                <option value="">Select a user</option>
+            </select>
+
+            <p id="api-status" role="status"></p>
+
+            <div id="posts-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>StudyAI | Day 5 Assignment</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

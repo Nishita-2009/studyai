@@ -1,25 +1,35 @@
-## Day 4 – Add Async Data Operations to StudyAI
+## Day 5 – DOM Manipulation, Events, Modules and Fetch API
 
 ### Objective
 
-Implement asynchronous data operations to prepare StudyAI for real API calls and database queries.
+Build an interactive frontend for StudyAI using vanilla JavaScript, HTML, CSS and ES6 modules.
 
 ### Implemented Features
 
-- Asynchronous database operations
-- Simulated network delays of 200–500ms
-- Retrieve tasks by ID
-- Create tasks with input validation
-- Parallel dashboard data retrieval using Promise.all()
-- Error handling using try/catch
-- Descriptive error messages
-- Timeout utility using Promise.race() (Bonus Challenge)
-- Automated testing
+- Interactive student productivity dashboard
+- Dynamic task creation and deletion
+- Task completion and undo functionality
+- Real-time task statistics
+- DOM manipulation using createElement and appendChild
+- Event delegation
+- ES6 module imports and exports
+- Reusable Fetch API client
+- Fetch users and posts from JSONPlaceholder
+- Loading, empty and error states
+- Persistent task storage using localStorage
+- Responsive CSS design
 
-### Concepts Used
+### Technologies Used
 
-Promises, async/await, Promise.all(), Promise.race(), setTimeout(), input validation and asynchronous error handling.
+HTML5, CSS3, JavaScript ES6+, Fetch API and localStorage.
 
-### Run Day 4 Tests
+### How to Run
 
-`node server/services/taskService.test.js`
+1. Open the StudyAI project in VS Code.
+2. Install the Live Server extension.
+3. Open client/index.html using Live Server.
+4. Test task management and API fetching in the browser.
+
+### External API
+
+https://jsonplaceholder.typicode.com
