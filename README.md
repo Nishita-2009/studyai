@@ -44,3 +44,6 @@ Inline validation, editing, localStorage load/save effects, 300ms debounced sear
 
 ## Day 8 — Routing and Context
 Run `cd client`, `npm install`, `npm run dev`. Home, Login, Register, Dashboard and TaskDetail use React Router. Dashboard and task details require a local demo profile. AuthContext provides login/logout; TaskContext provides CRUD, filters and search. The useLocalStorage hook preserves Day 7 tasks. Login and registration are frontend demonstrations only: no password verification, backend authentication or per-user data isolation. Use sample credentials only. Test navigation, protected redirects, login/logout, task CRUD, details, search, filters and refresh persistence.
+
+## Day 9 — Mock API and polish
+TaskContext loads tasks using useFetch and the asynchronous localStorage mock service. Existing saved tasks are retained; two sample tasks appear only when storage is absent. Authentication remains demo-only. Dashboard shows loading, error, empty and statistics states. TaskCard uses React.memo and a separate stable actions context. Test failure by opening `/dashboard?mockError=1` and remove the query parameter to recover. Delete all tasks to test empty state. Task details use `/tasks/:id`.
