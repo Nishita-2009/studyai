@@ -1,3 +1,10 @@
-import React,{useState} from 'react';
-const initial={title:'',subject:'',priority:'medium'};
-export default function AddTaskForm({onAddTask}){const [form,setForm]=useState(initial);function change(e){setForm(old=>({...old,[e.target.name]:e.target.value}));}function submit(e){e.preventDefault();if(!form.title.trim()||!form.subject.trim())return;onAddTask({...form,title:form.title.trim(),subject:form.subject.trim()});setForm(initial);}return <form onSubmit={submit}><h2>Add Task</h2><label>Title<input name="title" required value={form.title} onChange={change}/></label><label>Subject<input name="subject" required value={form.subject} onChange={change}/></label><label>Priority<select name="priority" value={form.priority} onChange={change}>{['low','medium','high'].map(p=><option key={p}>{p}</option>)}</select></label><button type="submit">Add Task</button></form>}
+import React, {useState} from 'react';
+const defaults = {title:'',subject:'',priority:'medium',status:'pending',dueDate:''};
+export function TaskForm({initial=defaults,onSave,onCancel,label='Add Task'}) {
+ const [form,setForm]=useState({...defaults,...initial});
+ const [errors,setErrors]=useState({});
+ function change(e){const {name,value}=e.target;setForm(p=>({...p,[name]:value}));setErrors(p=>({...p,[name]:''}));}
+ function submit(e){e.preventDefault();const next={};if(!form.title.trim())next.title='Title is required';else if(form.title.length>100)next.title='Title cannot exceed 100 characters';if(!form.subject.trim())next.subject='Subject is required';setErrors(next);if(Object.keys(next).length)return;onSave({...form,title:form.title.trim(),subject:form.subject.trim()});if(!onCancel)setForm({...defaults});}
+ return <form onSubmit={submit} noValidate><h2>{label}</h2>{['title','subject'].map(name=><label key={name}>{name==='title'?'Task title':'Subject'}<input name={name} value={form[name]} onChange={change} aria-invalid={!!errors[name]}/>{errors[name]&&<small role="alert">{errors[name]}</small>}</label>)}<label>Priority<select name="priority" value={form.priority} onChange={change}>{['low','medium','high'].map(x=><option key={x}>{x}</option>)}</select></label><label>Status<select name="status" value={form.status} onChange={change}>{['pending','in-progress','completed'].map(x=><option key={x}>{x}</option>)}</select></label><label>Due date<input type="date" name="dueDate" value={form.dueDate||''} onChange={change}/></label><button type="submit">{label}</button>{onCancel&&<button type="button" onClick={onCancel}>Cancel</button>}</form>;
+}
+export default function AddTaskForm({onAddTask}){return <TaskForm onSave={onAddTask}/>;}

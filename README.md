@@ -39,4 +39,5 @@ Vite React frontend with Header, TaskCard, TaskList and AddTaskForm. Tasks are m
 
 Run `cd client`, `npm install`, then `npm run dev`. Add 3–5 tasks and verify the form resets.
 
-Tasks are held in local state and reset on refresh.
+## Day 7 – Forms and task management
+Inline validation, editing, localStorage load/save effects, 300ms debounced search and status filters. Title limit: 100 characters. Test invalid forms, editing, filtering and refresh persistence.
