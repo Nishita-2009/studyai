@@ -27,9 +27,16 @@ HTML5, CSS3, JavaScript ES6+, Fetch API and localStorage.
 
 1. Open the StudyAI project in VS Code.
 2. Install the Live Server extension.
-3. Open client/index.html using Live Server.
+3. Open client/legacy-day5/index.html using Live Server.
 4. Test task management and API fetching in the browser.
 
 ### External API
 
 https://jsonplaceholder.typicode.com
+
+## Day 6 – React core components
+Vite React frontend with Header, TaskCard, TaskList and AddTaskForm. Tasks are managed with useState and passed through props. Priority badges are color coded. Folder structure includes components, pages, services, context and hooks.
+
+Run `cd client`, `npm install`, then `npm run dev`. Add 3–5 tasks and verify the form resets.
+
+Tasks are held in local state and reset on refresh.
