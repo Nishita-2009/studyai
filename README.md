@@ -47,3 +47,9 @@ Run `cd client`, `npm install`, `npm run dev`. Home, Login, Register, Dashboard 
 
 ## Day 9 — Mock API and polish
 TaskContext loads tasks using useFetch and the asynchronous localStorage mock service. Existing saved tasks are retained; two sample tasks appear only when storage is absent. Authentication remains demo-only. Dashboard shows loading, error, empty and statistics states. TaskCard uses React.memo and a separate stable actions context. Test failure by opening `/dashboard?mockError=1` and remove the query parameter to recover. Delete all tasks to test empty state. Task details use `/tasks/:id`.
+
+## Day 10 — Express backend
+
+From the project root, run `cd server`, `npm install`, then `npm run dev`.
+Open http://localhost:5000/api/health for the JSON health response.
+The local `.env` contains placeholder settings only; if missing, copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`). Never commit real secrets. MongoDB is not connected yet. The React client continues to use the Day 9 mock service. Run it in a separate terminal with `cd client`, `npm install`, and `npm run dev`.
