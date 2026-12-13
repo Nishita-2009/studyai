@@ -41,3 +41,6 @@ Run `cd client`, `npm install`, then `npm run dev`. Add 3–5 tasks and verify t
 
 ## Day 7 – Forms and task management
 Inline validation, editing, localStorage load/save effects, 300ms debounced search and status filters. Title limit: 100 characters. Test invalid forms, editing, filtering and refresh persistence.
+
+## Day 8 — Routing and Context
+Run `cd client`, `npm install`, `npm run dev`. Home, Login, Register, Dashboard and TaskDetail use React Router. Dashboard and task details require a local demo profile. AuthContext provides login/logout; TaskContext provides CRUD, filters and search. The useLocalStorage hook preserves Day 7 tasks. Login and registration are frontend demonstrations only: no password verification, backend authentication or per-user data isolation. Use sample credentials only. Test navigation, protected redirects, login/logout, task CRUD, details, search, filters and refresh persistence.

@@ -1,0 +1,4 @@
+import React,{useState} from 'react';
+import {Link,useNavigate,useLocation} from 'react-router-dom';
+import {useAuth} from '../context/AuthContext.jsx';
+export default function Login(){const [email,setEmail]=useState('');const {login}=useAuth();const navigate=useNavigate();const location=useLocation();return <section><h2>Login</h2><p>Demo login only. Use a sample email and password; no credentials are verified or stored.</p><form onSubmit={e=>{e.preventDefault();login(email);navigate(location.state?.from||'/dashboard',{replace:true})}}><label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Demo password<input type="password" required minLength={6}/></label><button>Login</button></form><Link to="/register">Create an account</Link></section>}

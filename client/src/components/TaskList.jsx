@@ -1,3 +1,4 @@
 import React from 'react';
 import TaskCard from './TaskCard.jsx';
-export default function TaskList({tasks,...actions}){return tasks.length?<div>{tasks.map(task=><TaskCard key={task.id} task={task} {...actions}/>)}</div>:<p>No matching tasks.</p>}
+import {useTasks} from '../context/TaskContext.jsx';
+export default function TaskList(){const {visible}=useTasks();return visible.length?<div>{visible.map(task=><TaskCard key={task.id} task={task}/>)}</div>:<p>No matching tasks.</p>}

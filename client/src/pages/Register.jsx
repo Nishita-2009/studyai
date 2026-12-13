@@ -1,0 +1,4 @@
+import React,{useState} from 'react';
+import {Link,useNavigate} from 'react-router-dom';
+import {useAuth} from '../context/AuthContext.jsx';
+export default function Register(){const [name,setName]=useState(''),[email,setEmail]=useState('');const {login}=useAuth();const navigate=useNavigate();return <section><h2>Register</h2><p>Create a local demo profile. Do not enter a real password.</p><form onSubmit={e=>{e.preventDefault();if(!name.trim())return;login(email,name);navigate('/dashboard',{replace:true})}}><label>Name<input required value={name} onChange={e=>setName(e.target.value)}/></label><label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Demo password<input type="password" required minLength={6}/></label><button>Register</button></form><Link to="/login">Already registered?</Link></section>}
